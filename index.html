@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulación de Denuncia - Sherly</title>
+  <meta name="description" content="Simulación educativa de un formulario de denuncia sobre una persona llamada Sherly." />
+  <style>
+    :root {
+      --bg: #0f172a; /* slate-900 */
+      --panel: #111827; /* gray-900 */
+      --panel-2: #0b1220; /* darker */
+      --text: #e5e7eb; /* gray-200 */
+      --muted: #94a3b8; /* slate-400 */
+      --accent: #60a5fa; /* blue-400 */
+      --accent-2: #34d399; /* emerald-400 */
+      --danger: #f87171; /* red-400 */
+      --border: #1f2937; /* gray-800 */
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 800px at 10% -10%, #1f2937 0%, transparent 55%),
+                  radial-gradient(1200px 800px at 110% 10%, #0b1220 0%, transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.5;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 880px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(96,165,250,0.08), rgba(96,165,250,0.02));
+    }
+    header h1 { margin: 0; font-size: 1.1rem; letter-spacing: 0.2px; }
+    header small { color: var(--muted); }
+
+    .content { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; padding: 16px; }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .section-title {
+      margin: 0 0 12px 0; font-weight: 600; color: #cbd5e1; font-size: 0.98rem;
+    }
+
+    form { display: grid; gap: 12px; }
+
+    label { font-size: 0.9rem; color: var(--muted); }
+
+    input[type="text"], input[type="datetime-local"], textarea, select {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      outline: none;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+
+    .hint { color: var(--muted); font-size: 0.8rem; margin-top: -6px; }
+
+    .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+    button {
+      appearance: none; border: none; cursor: pointer; border-radius: 10px; padding: 10px 14px;
+      font-weight: 600; font-size: 0.95rem; letter-spacing: 0.2px;
+    }
+    .btn-primary { background: linear-gradient(180deg, #60a5fa, #3b82f6); color: #0b1220; }
+    .btn-secondary { background: linear-gradient(180deg, #334155, #1f2937); color: #e5e7eb; }
+
+    .summary {
+      background: linear-gradient(180deg, rgba(52,211,153,0.06), rgba(52,211,153,0.02));
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; color: #d1fae5;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+      background: rgba(96,165,250,0.15); color: #93c5fd; border: 1px solid rgba(96,165,250,0.25);
+    }
+
+    .danger-text { color: var(--danger); }
+
+    footer { padding: 12px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; text-align: center; }
+
+    @media (max-width: 820px) { .content { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="Simulador de denuncia">
+    <header>
+      <div>
+        <h1>Simulación de Denuncia</h1>
+        <small>Este es un módulo educativo/demostrativo. No envía información real.</small>
+      </div>
+      <span class="badge" aria-label="Caso: Sherly">Caso: Sherly</span>
+    </header>
+
+    <div class="content" role="main">
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title" class="section-title">Formulario de reporte</h2>
+
+        <form id="reportForm" autocomplete="off">
+          <div>
+            <label for="reportedName">Persona reportada</label>
+            <input id="reportedName" name="reportedName" type="text" value="Sherly" aria-readonly="true" />
+            <div class="hint">Prellenado para esta simulación.</div>
+          </div>
+
+          <div>
+            <label for="category">Categoría</label>
+            <select id="category" name="category" required>
+              <option value="" disabled>Selecciona una opción</option>
+              <option selected>Comportamiento inapropiado</option>
+              <option>Suplantación de identidad</option>
+              <option>Spam o fraude</option>
+              <option>Otro</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="datetime">Fecha y hora del incidente</label>
+            <input id="datetime" name="datetime" type="datetime-local" required />
+          </div>
+
+          <div>
+            <label for="details">Detalles</label>
+            <textarea id="details" name="details" placeholder="Describe lo sucedido de forma objetiva (sin información sensible)." required>Me iso bullying.</textarea>
+            <div class="hint">No incluyas datos personales sensibles. Esto es solo una demostración.</div>
+          </div>
+
+          <div>
+            <label for="evidence">Evidencia (opcional)</label>
+            <input id="evidence" name="evidence" type="text" placeholder="URL a capturas o material relevante" />
+          </div>
+
+          <div class="actions">
+            <button type="reset" class="btn-secondary">Limpiar</button>
+            <button type="submit" class="btn-primary">Simular envío</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel" aria-labelledby="summary-title">
+        <h2 id="summary-title" class="section-title">Resumen del caso</h2>
+        <div id="summary" class="summary" aria-live="polite">
+          No hay datos aún. Completa el formulario para ver el resumen.
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Esta página no registra ni transmite información. Cualquier similitud con situaciones reales es coincidencia. Uso educativo.
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('reportForm');
+    const summary = document.getElementById('summary');
+    const reportedName = document.getElementById('reportedName');
+
+    // Accesibilidad: si cambian el nombre, notificar en el resumen
+    reportedName.addEventListener('input', () => {
+      if (!reportedName.value.trim()) return;
+      renderSummary();
+    });
+
+    form.addEventListener('reset', () => {
+      setTimeout(() => { summary.textContent = 'No hay datos aún. Completa el formulario para ver el resumen.'; }, 0);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      renderSummary(true);
+    });
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderSummary(showToast = false) {
+      const data = new FormData(form);
+      const name = escapeHTML(data.get('reportedName') || 'Sherly');
+      const category = escapeHTML(data.get('category') || '—');
+      const datetime = escapeHTML(data.get('datetime') || '—');
+      const details = escapeHTML(data.get('details') || '—');
+      const evidence = escapeHTML(data.get('evidence') || '—');
+
+      summary.innerHTML = `
+        <div><strong>Persona reportada:</strong> ${name}</div>
+        <div><strong>Categoría:</strong> ${category}</div>
+        <div><strong>Fecha y hora:</strong> ${datetime}</div>
+        <div><strong>Detalles:</strong><br/>${details.replace(/\n/g, '<br/>')}</div>
+        <div><strong>Evidencia:</strong> ${evidence}</div>
+        <hr style="border-color: var(--border); border-style: solid; border-width: 1px 0 0; margin: 10px 0;" />
+        <div class="danger-text"><strong>Importante:</strong> Esto es una simulación. No se realiza ninguna denuncia real.</div>
+      `;
+
+      if (showToast) {
+        toast('Datos simulados guardados localmente (no se envían).');
+      }
+
+      try {
+        const state = { name, category, datetime, details, evidence };
+        localStorage.setItem('sim-denuncia-sherly', JSON.stringify(state));
+      } catch {}
+    }
+
+    function toast(message) {
+      const el = document.createElement('div');
+      el.textContent = message;
+      el.style.position = 'fixed';
+      el.style.bottom = '20px';
+      el.style.right = '20px';
+      el.style.background = 'linear-gradient(180deg, #22c55e, #16a34a)';
+      el.style.color = '#0b1220';
+      el.style.padding = '10px 14px';
+      el.style.borderRadius = '10px';
+      el.style.fontWeight = '700';
+      el.style.boxShadow = '0 10px 30px rgba(0,0,0,0.35)';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+
+    // Cargar estado simulado
+    try {
+      const raw = localStorage.getItem('sim-denuncia-sherly');
+      if (raw) {
+        const s = JSON.parse(raw);
+        if (s.name) document.getElementById('reportedName').value = s.name;
+        if (s.category) document.getElementById('category').value = s.category;
+        if (s.datetime) document.getElementById('datetime').value = s.datetime;
+        if (s.details) document.getElementById('details').value = s.details;
+        if (s.evidence) document.getElementById('evidence').value = s.evidence;
+        renderSummary();
+      }
+    } catch {} finally { renderSummary(); }
+  </script>
+</body>
+</html>
